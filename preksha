@@ -1,0 +1,65 @@
+display 2 mssgs using lcd:
+#include<LiquidCrystal_I2C.h>
+LiquidCrystal_I2C lcd(0x27,16,2);
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0,0);
+  lcd.print("STM32F303RE");
+  lcd.setCursor(0,1);
+  lcd.print("Arduino IDE");
+
+}
+
+void loop() {
+}
+
+#include<LiquidCrystal_I2C.h>
+LiquidCrystal_I2C lcd(0x27,16,2);
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+
+}
+
+void loop() {
+  lcd.setCursor(0,0);
+  lcd.print("Student name");
+  delay(500);
+  lcd.clear();
+  lcd.setCursor(0,1);
+  lcd.print("Institute Name");
+  delay(500);
+  lcd.clear();
+}
+
+
+scrolling effect:
+
+#include<LiquidCrystal_I2C.h>
+LiquidCrystal_I2C lcd(0x27,16,2);
+int i;
+void setup() {
+  lcd.init();
+  lcd.backlight();
+
+}
+
+void loop()
+ {
+  int i=0;
+  while(i<16){
+  lcd.setCursor(i,0);
+  lcd.print("MPpoiuytgfds");
+
+  lcd.setCursor(15-i,1);
+  lcd.print("Programu ndhn");
+delay(500);
+
+  lcd.clear();
+  i++;
+}
+}
+
